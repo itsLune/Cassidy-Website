@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cassidy Giffin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="split-container">
+        <div class="left-side">
+            <img src="/images/frontpagepicture.jpg" alt="Featured Visual" class="hero-image">
+        </div>
+        <div class="right-side">
+            <div class="logo-container">
+                <img src="/images/logo.png" alt="Artist Logo" class="brand-logo">
+            </div>
+        
+
+            <nav class="main-nav">
+                <a href="portfolio.html" class="nav-link">Portfolio</a>
+                <a href="aboutme.html" class="nav-link">About me</a>
+                <a href="contact.html" class="nav-link">Contact Me</a>
+            </nav>
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            const pagesToPreload = ['/portfolio.html', '/aboutme.html', '/contact.html'];
+            
+            pagesToPreload.forEach(url => {
+                const link = document.createElement('link');
+                link.rel = 'prefetch'; 
+                link.href = url;
+                document.head.appendChild(link);
+            });
+        });
+    </script>
+</body>
+</html>    

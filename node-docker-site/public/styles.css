@@ -1,0 +1,323 @@
+@keyframes fadeInUp {
+    from {
+        opacity: 0.5;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+body {
+    animation: fadeInUp 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 400;
+    background-color: #eceaea;
+    color: white;
+    overflow: hidden;
+}
+h2 {
+    font-family: 'Cormorant Garamond', sans-serif; 
+    color: #59011d;                 
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.split-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100vh;
+}
+
+.left-side {
+    flex: 1; 
+    height: 100%;
+    background-color: #eceaea;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.right-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #fffff8;
+}
+
+.logo-container {
+    flex: 7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #fffff8;
+    
+}
+
+.brand-logo{
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+}
+
+.subtitle {
+    color: #b3b3b3;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.main-nav {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    vertical-align: top;
+    gap: 25px;
+    background-color: #fffff8;
+    padding: 20px;
+    box-sizing: border-box;
+    
+}
+
+.nav-link {
+    color: #59011d;
+    text-decoration: none;
+    
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    background-color: transparent;
+    padding: 14px 32px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-link:hover {
+    background-color: #2d6875;
+    transform: scale(1.05);
+    color: #6d273d;
+    border: 1px solid #2d6875;
+    transform: translateY(-3px);
+    box-shadow: 0px 3px rgba(45, 104, 117, 0.3)
+}
+
+.soft-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #d4d4d0;
+    border-bottom: 1px solid #e3dec3;
+    height: 70px;
+    box-sizing: border-box;
+}
+
+.nav-brand {
+    font-family: 'Cormorant Garamond', sans-serif; 
+    color: #59011d;                  
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.soft-link {
+    color: #59011d;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.soft-link:hover {
+    color: #fffff8;
+    background-color: #59011d;
+}
+
+
+.soft-link.active {
+    background-color: #2d6875; 
+    color: #fffff8;
+}
+
+
+.inner-page-split {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    height: calc(100vh - 70px) !important; 
+}
+
+.portfolio-pane {
+    flex: 1 !important;
+    width: 50% !important;
+    height: 100%;
+    padding: 50px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+.portfolio-pane h2 {
+    font-family: 'Cormorant Garamond', sans-serif; 
+    color: #59011d;                 
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.left-audio-pane {
+    background-color: #121212; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+}
+
+
+.left-audio-pane h2 {
+    font-family: 'Cormorant Garamond', sans-serif; 
+    color: #59011d;                 
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.right-audio-pane {
+    background-color: #fffff8;
+    color: #59011d;
+}
+
+.instruction {
+    color: #7d7065;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.audio-button-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.audio-track-row {
+    display: flex;
+    align-items: center;
+    background-color: #f0ede6;
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid #e3dec3;
+}
+
+.play-btn {
+    background-color: #59011d;
+    color: #fffff8;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease-in-out;
+    padding-left: 4px; 
+}
+
+.play-btn:hover {
+    background-color: #2d6875;
+    transform: scale(1.1);
+}
+
+.track-details {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+}
+
+.track-name {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #59011d;
+}
+
+.track-duration {
+    font-size: 0.9rem;
+    color: #2d6875;
+    margin-top: 2px;
+}
+.about-text-pane {
+    flex: 1;
+    height: 100%;
+    background-color: #fffff8; 
+    display: flex;
+    justify-content: center;   
+    align-items: center;       
+    padding: 60px;
+    box-sizing: border-box;
+}
+
+
+.about-content-wrapper {
+    max-width: 480px;          
+    width: 100%;
+}
+
+.about-text-pane h2 {
+    font-family: 'Cormorant Garamond', sans-serif;
+    color: #59011d;            
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.about-bio {
+    font-size: 1.25rem;
+    line-height: 1.8;          
+    color: #333333;            
+    text-align: justify;       
+}
+
+
+.about-image-pane {
+    flex: 1;
+    height: 100%;
+    background-color: #eceaea;
+}
