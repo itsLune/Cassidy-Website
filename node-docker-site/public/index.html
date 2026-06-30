@@ -15,8 +15,6 @@
             <div class="logo-container">
                 <img src="/images/logo.png" alt="Artist Logo" class="brand-logo">
             </div>
-        
-
             <nav class="main-nav">
                 <a href="portfolio.html" class="nav-link">Portfolio</a>
                 <a href="aboutme.html" class="nav-link">About me</a>
@@ -26,9 +24,7 @@
     </div>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            
             const pagesToPreload = ['/portfolio.html', '/aboutme.html', '/contact.html'];
-            
             pagesToPreload.forEach(url => {
                 const link = document.createElement('link');
                 link.rel = 'prefetch'; 
@@ -38,4 +34,4 @@
         });
     </script>
 </body>
-</html>    
+</html>
