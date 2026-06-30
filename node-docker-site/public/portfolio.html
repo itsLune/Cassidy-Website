@@ -1,28 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Portfolio | Cassidy Giffin</title>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="styles.css">
-    </head>
-    <body>
-        
-        <nav class="soft-navbar">
-            <a href="index.html" class="nav-brand">Cassidy Giffin</a>
-            <div class="nav-links">
-                <a href="index.html" class="soft-link">Home</a>
-                <a href="portfolio.html" class="soft-link active">Portfolio</a>
-                <a href="aboutme.html" class="soft-link">About</a>
-                <a href="contact.html" class="soft-link">Contact Me</a>
-            </div>
-        </nav>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Cassidy Giffin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <nav class="soft-navbar">
+        <a href="index.html" class="nav-brand">Cassidy Giffin</a>
+        <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+        <div id="nav-links-container" class="nav-links">
+            <a href="index.html" class="soft-link">Home</a>
+            <a href="portfolio.html" class="soft-link active">Portfolio</a>
+            <a href="aboutme.html" class="soft-link">About</a>
+            <a href="contact.html" class="soft-link">Contact Me</a>
+        </div>
+    </nav>
 
-        <div class="split-container inner-page-split">
-            
-            <div class="portfolio-pane left-audio-pane">
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('nav-links-container');
+            navLinks.classList.toggle('mobile-open');
+        }
+    </script>
+
+    <div class="split-container inner-page-split">
+        
+        <div class="portfolio-pane left-audio-pane">
+            <div class="pane-header-zone">
                 <h2>Spotify Playlist</h2>
+            </div>
+            <div class="pane-content-zone">
                 <iframe 
                     data-testid="embed-iframe" 
                     style="border-radius:12px" 
@@ -35,59 +46,135 @@
                     loading="lazy">
                 </iframe>
             </div>
+        </div>
 
-            <div class="portfolio-pane right-audio-pane">
+        <div class="portfolio-pane right-audio-pane">
+            <div class="pane-header-zone">
                 <h2>Unreleased</h2>
-                <p class="instruction">Click any track to listen.</p>
+            </div>
+            <div class="pane-content-zone">
+                <p class="instruction">Click any track to listen or skip through the timeline.</p>
+                
+                <!-- SINGLE GLOBAL CONTROLLER ZONE -->
+                <div class="master-volume-panel">
+                    <span id="master-vol-icon" class="volume-icon">🔊</span>
+                    <input type="range" id="global-volume" min="0" max="1" step="0.05" value="0.8" oninput="changeGlobalVolume(this.value)">
+                </div>
                 
                 <div class="audio-button-grid">
                     
                     <div class="audio-track-row">
                         <button class="play-btn" onclick="toggleAudio('track1')">▶</button>
-                        <div class="track-details">
-                            <span class="track-name">Unreleased 1</span>
+                        <div class="track-details-block">
+                            <div class="track-meta">
+                                <span class="track-name">Unreleased 1</span>
+                            </div>
+                            <div class="audio-progress-bar" onclick="seekAudio(event, 'track1')">
+                                <div id="progress-track1" class="progress-fill"></div>
+                            </div>
                         </div>
-                        <audio id="track1" src="music/track1.mp3"></audio>
+                        <audio id="track1" src="music/howdiditend.m4a"></audio>
                     </div>
 
                     <div class="audio-track-row">
                         <button class="play-btn" onclick="toggleAudio('track2')">▶</button>
-                        <div class="track-details">
-                            <span class="track-name">Unreleased 2</span>
+                        <div class="track-details-block">
+                            <div class="track-meta">
+                                <span class="track-name">Unreleased 2</span>
+                            </div>
+                            <div class="audio-progress-bar" onclick="seekAudio(event, 'track2')">
+                                <div id="progress-track2" class="progress-fill"></div>
+                            </div>
                         </div>
-                        <audio id="track2" src="music/track2.mp3"></audio>
+                        <audio id="track2" src="music/track2.m4a"></audio>
                     </div>
 
                     <div class="audio-track-row">
                         <button class="play-btn" onclick="toggleAudio('track3')">▶</button>
-                        <div class="track-details">
-                            <span class="track-name">Unreleased 3</span>
+                        <div class="track-details-block">
+                            <div class="track-meta">
+                                <span class="track-name">Unreleased 3</span>
+                            </div>
+                            <div class="audio-progress-bar" onclick="seekAudio(event, 'track3')">
+                                <div id="progress-track3" class="progress-fill"></div>
+                            </div>
                         </div>
-                        <audio id="track3" src="music/track3.mp3"></audio>
+                        <audio id="track3" src="music/betweenyourteeth.m4a"></audio>
                     </div>
 
                 </div>
             </div>
+        </div>
 
-        </div> <script>
-            function toggleAudio(id) {
-                const audioElement = document.getElementById(id);
-                const buttons = document.querySelectorAll('.play-btn');
+    </div> 
+
+    <script>
+        // Keep track of what the global volume level currently is
+        let currentVolumeLevel = 0.8;
+
+        function toggleAudio(id) {
+            const audioElement = document.getElementById(id);
+            const buttons = document.querySelectorAll('.play-btn');
+            const currentButton = event.currentTarget;
+            
+            if (!audioElement.paused) {
+                audioElement.pause();
+                currentButton.innerText = "▶";
+            } else {
+                document.querySelectorAll('audio').forEach(el => {
+                    el.pause();
+                    el.currentTime = 0;
+                });
+                buttons.forEach(btn => btn.innerText = "▶");
+
+                // CRITICAL: Force the track to use our master volume level right when it plays
+                audioElement.volume = currentVolumeLevel;
                 
-                if (!audioElement.paused) {
-                    audioElement.pause();
-                    event.target.innerText = "▶";
-                } else {
-                    document.querySelectorAll('audio').forEach(el => {
-                        el.pause();
-                        el.currentTime = 0;
-                    });
-                    buttons.forEach(btn => btn.innerText = "▶");
+                audioElement.play().catch(err => console.log("Audio asset parsing..."));
+                currentButton.innerText = "⏸";
 
-                    audioElement.play().catch(err => console.log("Audio placeholder ready!"));
-                    event.target.innerText = "⏸";
-                }
+                audioElement.ontimeupdate = () => {
+                    const fillElement = document.getElementById(`progress-${id}`);
+                    if (audioElement.duration) {
+                        const pct = (audioElement.currentTime / audioElement.duration) * 100;
+                        fillElement.style.width = pct + "%";
+                    }
+                };
             }
-        </script>
-    </body>
+        }
+
+        function seekAudio(e, id) {
+            const audioElement = document.getElementById(id);
+            if (!audioElement.duration) return;
+
+            const progressBar = e.currentTarget;
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = e.clientX - rect.left; 
+            const width = rect.width;
+            
+            const clickPercent = clickX / width;
+            audioElement.currentTime = clickPercent * audioElement.duration;
+        }
+
+        // MASTER CONTROLLER LOGIC: Updates everything at once
+        function changeGlobalVolume(value) {
+            currentVolumeLevel = value;
+            
+            // Apply this volume level to any audio track that happens to be playing right now
+            document.querySelectorAll('audio').forEach(audio => {
+                audio.volume = value;
+            });
+            
+            // Dynamic speaker icon swap
+            const icon = document.getElementById('master-vol-icon');
+            if (parseFloat(value) === 0) {
+                icon.innerText = "🔈";
+            } else if (parseFloat(value) < 0.5) {
+                icon.innerText = "🔉";
+            } else {
+                icon.innerText = "🔊";
+            }
+        }
+    </script>
+</body>
 </html>
