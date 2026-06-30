@@ -31,7 +31,7 @@ h2 {
     margin-top: 0;
     margin-bottom: 10px;
     letter-spacing: 2px;
-    text-transform: uppercase;
+
 }
 
 .split-container {
@@ -81,7 +81,7 @@ h2 {
     font-size: 3.5rem;
     font-weight: 700;
     letter-spacing: 4px;
-    text-transform: uppercase;
+
     text-align: center;
     margin-bottom: 5px;
 }
@@ -90,7 +90,7 @@ h2 {
     color: #b3b3b3;
     letter-spacing: 2px;
     margin-top: 10px;
-    text-transform: uppercase;
+
     font-size: 0.9rem;
 }
 
@@ -134,8 +134,7 @@ h2 {
     justify-content: space-between;
     align-items: center;
     padding: 20px 40px;
-    background-color: #d4d4d0;
-    border-bottom: 1px solid #e3dec3;
+    background-color: #fffff8;
     height: 70px;
     box-sizing: border-box;
 }
@@ -144,9 +143,10 @@ h2 {
     font-family: 'Cormorant Garamond', sans-serif; 
     color: #59011d;                  
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 10400;
     font-size: 1.4rem;
     letter-spacing: 3px;
+    font-style: bold;
 }
 
 .menu-toggle {
@@ -169,7 +169,6 @@ h2 {
     text-decoration: none;
     font-weight: 700;
     font-size: 1rem;
-    text-transform: uppercase;
     letter-spacing: 1px;
     padding: 6px 0; 
     border-bottom: 2px solid transparent; 
@@ -293,7 +292,7 @@ h2 {
     margin-top: 0;
     margin-bottom: 25px;
     letter-spacing: 3px;
-    text-transform: uppercase;
+
 }
 
 .about-bio {
@@ -343,7 +342,6 @@ h2 {
     color: inherit;            
     font-size: 2.5rem !important;
     letter-spacing: 3px !important;
-    text-transform: uppercase !important;
 }
 
 .pane-content-zone {
