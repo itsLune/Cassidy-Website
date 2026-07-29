@@ -3,38 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me | Cassidy Giffin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet">
+    <title>About | Cassidy Giffin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="clean-white-page">
 
     <nav class="soft-navbar">
-        <a href="index.html" class="nav-brand">Cassidy Giffin</a>
+        <a href="index.html" class="nav-brand">
+            <img src="/images/logo.png" alt="Cassidy Giffin" class="nav-brand-logo">
+        </a>
         <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
         <div id="nav-links-container" class="nav-links">
-            <a href="index.html" class="soft-link">Home</a>
             <a href="portfolio.html" class="soft-link">Portfolio</a>
             <a href="aboutme.html" class="soft-link active">About</a>
-            <a href="contact.html" class="soft-link">Contact Me</a>
+            <a href="contact.html" class="soft-link">Contact</a>
         </div>
     </nav>
 
-    <div class="split-container inner-page-split">
-        
-        <div class="about-text-pane">
-            <div class="about-content-wrapper">
-                <h2>About Me</h2>
-                <p class="about-bio">
-                    Cassidy Giffins’ rich production portfolio speaks for itself in her ability to adapt to genre and transform sound, bringing artistic vision into fruition and proving herself to be one of Sydneys most wanted uprising music producers. Taking a focus on the local independent artist, Cassidy fixates in fostering community through music and connection with her artists, foregrounding a welcoming, honest and vulnerable creative space. Cassidy works out of The Bank Studios in Haymarket.
-                </p>
+    <script>
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('nav-links-container');
+            navLinks.classList.toggle('mobile-open');
+        }
+    </script>
+
+    <div class="about-container">
+        <div class="about-column left-text-column">
+            <p class="about-bio-text">
+                Cassidy Giffin proves herself to be one of Sydneys most wanted uprising music producers in her ability to adapt to genre and transform sound, bringing artistic vision into fruition as she begins to curate herself a diverse portfolio. Taking a focus on the local independent artist, Cassidy fixates in fostering community through music and connection with artists, foregrounding a welcoming, honest and vulnerable creative space. Cassidy works out of The Bank Studios in Haymarket Sydney.             </p>
+            </p>
             </div>
-        </div>
 
-        <div class="about-image-pane">
-            <img src="/images/aboutme.jpg" alt="Cassidy Giffin Portrait" class="hero-image">
+        <div class="about-column right-image-column">
+            <img src="/images/aboutme.png" alt="Cassidy Giffin" class="about-hero-img">
         </div>
-
     </div>
 
 </body>

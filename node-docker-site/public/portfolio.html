@@ -4,19 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Cassidy Giffin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    
+<body class="clean-white-page">
+
     <nav class="soft-navbar">
-        <a href="index.html" class="nav-brand">Cassidy Giffin</a>
+        <a href="index.html" class="nav-brand">
+            <img src="/images/logo.png" alt="Cassidy Giffin" class="nav-brand-logo">
+        </a>
         <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
         <div id="nav-links-container" class="nav-links">
-            <a href="index.html" class="soft-link">Home</a>
             <a href="portfolio.html" class="soft-link active">Portfolio</a>
             <a href="aboutme.html" class="soft-link">About</a>
-            <a href="contact.html" class="soft-link">Contact Me</a>
+            <a href="contact.html" class="soft-link">Contact</a>
         </div>
     </nav>
 
@@ -27,111 +28,111 @@
         }
     </script>
 
-    <div class="split-container inner-page-split">
+    <div class="portfolio-container">
         
-        <div class="portfolio-pane left-audio-pane">
-            <div class="pane-header-zone">
-                <h2>Spotify Playlist</h2>
-            </div>
-            <div class="pane-content-zone">
-                <iframe 
-                    data-testid="embed-iframe" 
-                    style="border-radius:12px" 
-                    src="https://open.spotify.com/embed/playlist/08r8wd4bdM5zOYXRArS0Wy?utm_source=generator" 
-                    width="100%" 
-                    height="512" 
-                    frameBorder="0" 
-                    allowfullscreen="" 
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                    loading="lazy">
-                </iframe>
+        <div class="portfolio-column left-demos-column">
+            <h2 class="section-title-demos">Demos</h2>
+            
+            <div class="demos-list">
+                
+                <div class="demo-track-item">
+                    <button class="circle-play-btn" onclick="toggleAudio('track1')">
+                        <svg class="play-icon" viewBox="0 0 24 24">
+                            <polygon points="9,6 18,12 9,18"></polygon>
+                        </svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" style="display:none;">
+                            <rect x="7" y="5" width="3.5" height="14"></rect>
+                            <rect x="13.5" y="5" width="3.5" height="14"></rect>
+                        </svg>
+                    </button>
+                    <div class="track-timeline-wrapper">
+                        <span class="demo-track-title">Unreleased 1</span>
+                        <div class="audio-progress-bar" onclick="seekAudio(event, 'track1')">
+                            <div id="progress-track1" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <audio id="track1" src="music/track1.m4a"></audio>
+                </div>
+
+                <div class="demo-track-item">
+                    <button class="circle-play-btn" onclick="toggleAudio('track2')">
+                        <svg class="play-icon" viewBox="0 0 24 24">
+                            <polygon points="9,6 18,12 9,18"></polygon>
+                        </svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" style="display:none;">
+                            <rect x="7" y="5" width="3.5" height="14"></rect>
+                            <rect x="13.5" y="5" width="3.5" height="14"></rect>
+                        </svg>
+                    </button>
+                    <div class="track-timeline-wrapper">
+                        <span class="demo-track-title">Unreleased 2</span>
+                        <div class="audio-progress-bar" onclick="seekAudio(event, 'track2')">
+                            <div id="progress-track2" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <audio id="track2" src="music/track2.m4a"></audio>
+                </div>
+
+                <div class="demo-track-item">
+                    <button class="circle-play-btn" onclick="toggleAudio('track3')">
+                        <svg class="play-icon" viewBox="0 0 24 24">
+                            <polygon points="9,6 18,12 9,18"></polygon>
+                        </svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" style="display:none;">
+                            <rect x="7" y="5" width="3.5" height="14"></rect>
+                            <rect x="13.5" y="5" width="3.5" height="14"></rect>
+                        </svg>
+                    </button>
+                    <div class="track-timeline-wrapper">
+                        <span class="demo-track-title">Unreleased 3</span>
+                        <div class="audio-progress-bar" onclick="seekAudio(event, 'track3')">
+                            <div id="progress-track3" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <audio id="track3" src="music/track3.m4a"></audio>
+                </div>
+
             </div>
         </div>
 
-        <div class="portfolio-pane right-audio-pane">
-            <div class="pane-header-zone">
-                <h2>Demos</h2>
-            </div>
-            <div class="pane-content-zone">
-                <p class="instruction">Click any track to listen or skip through the timeline.</p>
-                
-                <!-- SINGLE GLOBAL CONTROLLER ZONE -->
-                <div class="master-volume-panel">
-                    <span id="master-vol-icon" class="volume-icon">🔊</span>
-                    <input type="range" id="global-volume" min="0" max="1" step="0.05" value="0.8" oninput="changeGlobalVolume(this.value)">
-                </div>
-                
-                <div class="audio-button-grid">
-                    
-                    <div class="audio-track-row">
-                        <button class="play-btn" onclick="toggleAudio('track1')">▶</button>
-                        <div class="track-details-block">
-                            <div class="track-meta">
-                                <span class="track-name">Unreleased 1</span>
-                            </div>
-                            <div class="audio-progress-bar" onclick="seekAudio(event, 'track1')">
-                                <div id="progress-track1" class="progress-fill"></div>
-                            </div>
-                        </div>
-                        <audio id="track1" src="music/howdiditend.m4a"></audio>
-                    </div>
-
-                    <div class="audio-track-row">
-                        <button class="play-btn" onclick="toggleAudio('track2')">▶</button>
-                        <div class="track-details-block">
-                            <div class="track-meta">
-                                <span class="track-name">Unreleased 2</span>
-                            </div>
-                            <div class="audio-progress-bar" onclick="seekAudio(event, 'track2')">
-                                <div id="progress-track2" class="progress-fill"></div>
-                            </div>
-                        </div>
-                        <audio id="track2" src="music/track2.m4a"></audio>
-                    </div>
-
-                    <div class="audio-track-row">
-                        <button class="play-btn" onclick="toggleAudio('track3')">▶</button>
-                        <div class="track-details-block">
-                            <div class="track-meta">
-                                <span class="track-name">Unreleased 3</span>
-                            </div>
-                            <div class="audio-progress-bar" onclick="seekAudio(event, 'track3')">
-                                <div id="progress-track3" class="progress-fill"></div>
-                            </div>
-                        </div>
-                        <audio id="track3" src="music/betweenyourteeth.m4a"></audio>
-                    </div>
-
-                </div>
-            </div>
+        <div class="portfolio-column right-spotify-column">
+            <iframe 
+                data-testid="embed-iframe" 
+                style="border-radius:0px" 
+                src="https://open.spotify.com/embed/playlist/08r8wd4bdM5zOYXRArS0Wy?utm_source=generator" 
+                width="100%" 
+                height="480" 
+                frameBorder="0" 
+                allowfullscreen="" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                loading="lazy">
+            </iframe>
         </div>
 
-    </div> 
+    </div>
 
     <script>
-        // Keep track of what the global volume level currently is
-        let currentVolumeLevel = 0.8;
-
         function toggleAudio(id) {
             const audioElement = document.getElementById(id);
-            const buttons = document.querySelectorAll('.play-btn');
-            const currentButton = event.currentTarget;
+            const targetBtn = event.currentTarget;
+            const playIcon = targetBtn.querySelector('.play-icon');
+            const pauseIcon = targetBtn.querySelector('.pause-icon');
             
             if (!audioElement.paused) {
                 audioElement.pause();
-                currentButton.innerText = "▶";
+                playIcon.style.display = "block";
+                pauseIcon.style.display = "none";
             } else {
                 document.querySelectorAll('audio').forEach(el => {
                     el.pause();
                     el.currentTime = 0;
                 });
-                buttons.forEach(btn => btn.innerText = "▶");
+                document.querySelectorAll('.play-icon').forEach(icon => icon.style.display = "block");
+                document.querySelectorAll('.pause-icon').forEach(icon => icon.style.display = "none");
 
-                // CRITICAL: Force the track to use our master volume level right when it plays
-                audioElement.volume = currentVolumeLevel;
-                
-                audioElement.play().catch(err => console.log("Audio asset parsing..."));
-                currentButton.innerText = "⏸";
+                audioElement.play().catch(err => console.log("Playing demo track..."));
+                playIcon.style.display = "none";
+                pauseIcon.style.display = "block";
 
                 audioElement.ontimeupdate = () => {
                     const fillElement = document.getElementById(`progress-${id}`);
@@ -154,26 +155,6 @@
             
             const clickPercent = clickX / width;
             audioElement.currentTime = clickPercent * audioElement.duration;
-        }
-
-        // MASTER CONTROLLER LOGIC: Updates everything at once
-        function changeGlobalVolume(value) {
-            currentVolumeLevel = value;
-            
-            // Apply this volume level to any audio track that happens to be playing right now
-            document.querySelectorAll('audio').forEach(audio => {
-                audio.volume = value;
-            });
-            
-            // Dynamic speaker icon swap
-            const icon = document.getElementById('master-vol-icon');
-            if (parseFloat(value) === 0) {
-                icon.innerText = "🔈";
-            } else if (parseFloat(value) < 0.5) {
-                icon.innerText = "🔉";
-            } else {
-                icon.innerText = "🔊";
-            }
         }
     </script>
 </body>
