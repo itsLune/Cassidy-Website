@@ -11,7 +11,7 @@
 
     <nav class="soft-navbar">
         <a href="index.html" class="nav-brand">
-            <img src="/images/logo.png" alt="Cassidy Giffin" class="nav-brand-logo">
+            <img src="images/logo.png" alt="Cassidy Giffin" class="nav-brand-logo">
         </a>
         <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
         <div id="nav-links-container" class="nav-links">
@@ -21,13 +21,6 @@
         </div>
     </nav>
 
-    <script>
-        function toggleMobileMenu() {
-            const navLinks = document.getElementById('nav-links-container');
-            navLinks.classList.toggle('mobile-open');
-        }
-    </script>
-
     <div class="portfolio-container">
         
         <div class="portfolio-column left-demos-column">
@@ -36,7 +29,7 @@
             <div class="demos-list">
                 
                 <div class="demo-track-item">
-                    <button class="circle-play-btn" onclick="toggleAudio('track1')">
+                    <button class="circle-play-btn" onclick="toggleAudio('track1', this)">
                         <svg class="play-icon" viewBox="0 0 24 24">
                             <polygon points="9,6 18,12 9,18"></polygon>
                         </svg>
@@ -46,16 +39,16 @@
                         </svg>
                     </button>
                     <div class="track-timeline-wrapper">
-                        <span class="demo-track-title">Unreleased 1</span>
+                        <span class="demo-track-title">Between Your Teeth</span>
                         <div class="audio-progress-bar" onclick="seekAudio(event, 'track1')">
                             <div id="progress-track1" class="progress-fill"></div>
                         </div>
                     </div>
-                    <audio id="track1" src="music/track1.m4a"></audio>
+                    <audio id="track1" src="music/betweenyourteeth.m4a" preload="metadata"></audio>
                 </div>
 
                 <div class="demo-track-item">
-                    <button class="circle-play-btn" onclick="toggleAudio('track2')">
+                    <button class="circle-play-btn" onclick="toggleAudio('track2', this)">
                         <svg class="play-icon" viewBox="0 0 24 24">
                             <polygon points="9,6 18,12 9,18"></polygon>
                         </svg>
@@ -65,16 +58,16 @@
                         </svg>
                     </button>
                     <div class="track-timeline-wrapper">
-                        <span class="demo-track-title">Unreleased 2</span>
+                        <span class="demo-track-title">How Did It End?</span>
                         <div class="audio-progress-bar" onclick="seekAudio(event, 'track2')">
                             <div id="progress-track2" class="progress-fill"></div>
                         </div>
                     </div>
-                    <audio id="track2" src="music/track2.m4a"></audio>
+                    <audio id="track2" src="music/howdiditend.m4a" preload="metadata"></audio>
                 </div>
 
                 <div class="demo-track-item">
-                    <button class="circle-play-btn" onclick="toggleAudio('track3')">
+                    <button class="circle-play-btn" onclick="toggleAudio('track3', this)">
                         <svg class="play-icon" viewBox="0 0 24 24">
                             <polygon points="9,6 18,12 9,18"></polygon>
                         </svg>
@@ -84,12 +77,12 @@
                         </svg>
                     </button>
                     <div class="track-timeline-wrapper">
-                        <span class="demo-track-title">Unreleased 3</span>
+                        <span class="demo-track-title">Unreleased Track</span>
                         <div class="audio-progress-bar" onclick="seekAudio(event, 'track3')">
                             <div id="progress-track3" class="progress-fill"></div>
                         </div>
                     </div>
-                    <audio id="track3" src="music/track3.m4a"></audio>
+                    <audio id="track3" src="music/track2.m4a" preload="metadata"></audio>
                 </div>
 
             </div>
@@ -112,9 +105,13 @@
     </div>
 
     <script>
-        function toggleAudio(id) {
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('nav-links-container');
+            navLinks.classList.toggle('mobile-open');
+        }
+
+        function toggleAudio(id, targetBtn) {
             const audioElement = document.getElementById(id);
-            const targetBtn = event.currentTarget;
             const playIcon = targetBtn.querySelector('.play-icon');
             const pauseIcon = targetBtn.querySelector('.pause-icon');
             
@@ -130,7 +127,7 @@
                 document.querySelectorAll('.play-icon').forEach(icon => icon.style.display = "block");
                 document.querySelectorAll('.pause-icon').forEach(icon => icon.style.display = "none");
 
-                audioElement.play().catch(err => console.log("Playing demo track..."));
+                audioElement.play().catch(err => console.error("Playback error:", err));
                 playIcon.style.display = "none";
                 pauseIcon.style.display = "block";
 
@@ -140,6 +137,11 @@
                         const pct = (audioElement.currentTime / audioElement.duration) * 100;
                         fillElement.style.width = pct + "%";
                     }
+                };
+
+                audioElement.onended = () => {
+                    playIcon.style.display = "block";
+                    pauseIcon.style.display = "none";
                 };
             }
         }

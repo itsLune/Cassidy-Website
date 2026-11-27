@@ -44,7 +44,7 @@ h2 {
     align-items: center;
     padding: 30px 50px;
     background-color: transparent;
-    height: 70px;
+    height: 85px;
     box-sizing: border-box;
     position: relative;
     z-index: 1000;
@@ -55,7 +55,10 @@ h2 {
     background: none;
     border: none;
     color: #59011d;
+    font-family: Arial, sans-serif;
     font-size: 2.2rem;
+    line-height: 1;
+    padding: 0;
     cursor: pointer;
     outline: none;
 }
@@ -63,16 +66,18 @@ h2 {
 .home-navbar .nav-links {
     display: none;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
     position: absolute;
-    top: 70px;
-    right: 40px;
-    width: 220px;
+    top: 78px;
+    right: 50px;
+    width: 210px;
     background-color: #ffffff;
-    padding: 20px;
-    border-radius: 8px;
+    padding: 24px 28px;
+    box-sizing: border-box;
+    border-radius: 6px;
     border: 1px solid #e3dec3;
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
+    align-items: flex-start;
 }
 
 .home-navbar .nav-links.mobile-open {
@@ -305,18 +310,75 @@ h2 {
     letter-spacing: 1px;
 }
 
-.contact-subtext {
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-input {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.65rem;
+    font-size: 1.3rem;
+    padding: 8px 12px;
+    border: 1px solid #e3dec3;
+    background-color: #ffffff;
+    color: #111111;
+    border-radius: 0;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+    border-color: #59011d;
+}
+
+textarea.form-input {
+    resize: vertical;
+}
+
+.submit-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #59011d;
+    border: none;
+    padding: 10px 24px;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #2d6875;
+}
+
+.status-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    margin: 4px 0 0 0;
+}
+
+.status-msg.success {
+    color: #2d6875;
+}
+
+.status-msg.error {
     color: #59011d;
-    margin-top: 0;
-    margin-bottom: 30px;
 }
 
 .contact-detail-block {
     display: flex;
     flex-direction: column;
-    margin-bottom: 28px;
+    margin-bottom: 10px;
 }
 
 .contact-label {
@@ -354,7 +416,7 @@ h2 {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: calc(100vh - 70px);
+    height: calc(100vh - 85px);
     width: 100%;
     box-sizing: border-box;
     padding: 0 40px;
@@ -398,42 +460,66 @@ h2 {
 
 @media screen and (max-width: 850px) {
     .home-navbar {
-        padding: 20px !important;
+        padding: 25px 25px !important;
+        height: 80px !important;
+    }
+
+    .home-navbar .menu-toggle {
+        display: block !important;
+        font-size: 2rem !important;
+        padding: 0 !important;
+        line-height: 1 !important;
     }
 
     .home-navbar .nav-links {
-        right: 20px;
-        width: calc(100% - 40px);
+        right: 25px !important;
+        top: 75px !important;
+        width: 190px !important;
+        gap: 18px !important;
+        padding: 22px 26px !important;
+        box-sizing: border-box !important;
+        align-items: flex-start !important;
+        border-radius: 6px !important;
+    }
+
+    .home-navbar .soft-link {
+        font-size: 1.3rem !important;
+    }
+
+    .home-centered-container {
+        height: auto;
+        min-height: calc(100vh - 80px);
+        padding: 20px 25px 40px 25px;
     }
 
     .soft-navbar {
-        padding: 20px;
+        padding: 25px 5%;
         align-items: center;
     }
 
+    .nav-brand-logo {
+        width: 140px;
+    }
+
     .soft-navbar .menu-toggle {
-        display: block !important;
+        display: none !important;
     }
 
     .soft-navbar .nav-links {
-        display: none !important;
-        flex-direction: column !important;
-        gap: 15px !important;
-        position: absolute !important;
-        top: 70px !important;
-        right: 20px !important;
-        width: 200px !important;
-        background-color: #ffffff !important;
-        padding: 20px !important;
-        border: 1px solid #e3dec3 !important;
-        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08) !important;
-        border-radius: 8px !important;
-        align-items: center !important;
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 22px !important;
+        position: static !important;
+        width: auto !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background-color: transparent !important;
         margin-bottom: 0 !important;
     }
 
-    .soft-navbar .nav-links.mobile-open {
-        display: flex !important;
+    .soft-navbar .soft-link {
+        font-size: 1.15rem;
     }
 
     .portfolio-container, .about-container, .contact-container {
